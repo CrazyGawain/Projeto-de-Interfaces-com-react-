@@ -1,0 +1,12 @@
+[
+  { "id": "1", "name": "Música ao Vivo" },
+  { "id": "2", "name": "Tecnologia e Inovação" },
+  { "id": "3", "name": "Fotografia e Imagem" },
+  { "id": "4", "name": "Gastronomia e Culinária" },
+  { "id": "5", "name": "Empreendedorismo" },
+  { "id": "6", "name": "Esporte e Atividades Físicas" },
+  { "id": "7", "name": "Desenvolvimento Pessoal" },
+  { "id": "8", "name": "Arte e Cultura" },
+  { "id": "9", "name": "Startups e Negócios Digitais" },
+  { "id": "10", "name": "Eventos Acadêmicos" }
+]

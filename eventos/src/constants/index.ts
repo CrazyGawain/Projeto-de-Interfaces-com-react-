@@ -1,0 +1,1 @@
+export { default as CardBgDefault } from "../assets/card-bg-default.jpg";

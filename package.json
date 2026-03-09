@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "date-fns": "^4.1.0",
+    "reactstrap": "^9.2.3"
+  }
+}
