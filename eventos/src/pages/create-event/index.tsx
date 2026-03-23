@@ -26,7 +26,7 @@ function CreateEvent() {
 
   const editId = searchParams.get("id");
 
-  // 👉 preencher dados se for edição
+ 
   useState(() => {
     if (editId) {
       const event = events.find((e) => e.id === editId);
@@ -64,7 +64,7 @@ function CreateEvent() {
     if (!category) return;
 
     if (editId) {
-      // 👉 EDITAR
+     
       const updated = events.map((e) =>
         e.id === editId
           ? {
@@ -77,7 +77,7 @@ function CreateEvent() {
 
       localStorage.setItem("events", JSON.stringify(updated));
     } else {
-      // 👉 CRIAR
+     
       addEvent({
         id: crypto.randomUUID(),
         ...formData,
