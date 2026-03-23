@@ -1,12 +1,12 @@
 import { Button, Form, FormFeedback, FormGroup, Input, Label } from "reactstrap";
 import styled from "styled-components";
-import type { Category, EventFormData, FormErros } from "../../../types";
+import type { Category, EventFormData, FormErrors } from "../../../types";
 import type { ChangeEvent, FormEvent } from "react";
 
 interface EventFormProps {
   formData: EventFormData;
   categories: Category[];
-  errors: FormErros;
+  errors: FormErrors;
   onChange: (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
   onSubmit: (e: FormEvent) => void;
   resetForm?: () => void;
@@ -24,12 +24,11 @@ function EventForm({
 }: EventFormProps) {
   return (
     <FormContainer>
-      <h3>Criar Evento</h3>
+      <h3>🎬 Cadastrar Filme</h3>
 
       <Form onSubmit={onSubmit} className="mt-4">
-
         <FormGroup>
-          <Label htmlFor="title">Título</Label>
+          <Label>Título</Label>
           <Input
             name="title"
             value={formData.title}
@@ -40,7 +39,7 @@ function EventForm({
         </FormGroup>
 
         <FormGroup>
-          <Label htmlFor="categoryId">Categoria</Label>
+          <Label>Gênero</Label>
           <Input
             type="select"
             name="categoryId"
@@ -49,21 +48,20 @@ function EventForm({
             invalid={!!errors.categoryId}
           >
             <option value="">
-              {isLoadingCategories ? "Carregando..." : "Selecionar categoria"}
+              {isLoadingCategories ? "Carregando..." : "Selecionar gênero"}
             </option>
 
-            {!isLoadingCategories &&
-              categories.map((categoria) => (
-                <option key={categoria.id} value={categoria.id}>
-                  {categoria.name}
-                </option>
-              ))}
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.name}
+              </option>
+            ))}
           </Input>
           <FormFeedback>{errors.categoryId}</FormFeedback>
         </FormGroup>
 
         <FormGroup>
-          <Label htmlFor="date">Data</Label>
+          <Label>Data</Label>
           <Input
             type="datetime-local"
             name="date"
@@ -75,17 +73,16 @@ function EventForm({
         </FormGroup>
 
         <FormGroup>
-          <Label htmlFor="imageUrl">Imagem URL</Label>
+          <Label>Imagem</Label>
           <Input
             name="imageUrl"
             value={formData.imageUrl}
             onChange={onChange}
-            placeholder="https://..."
           />
         </FormGroup>
 
         <FormGroup>
-          <Label htmlFor="description">Descrição</Label>
+          <Label>Descrição</Label>
           <Input
             type="textarea"
             name="description"
@@ -98,17 +95,13 @@ function EventForm({
         </FormGroup>
 
         <div className="d-flex justify-content-between">
-
           {resetForm && (
             <Button color="secondary" onClick={resetForm}>
               Limpar
             </Button>
           )}
-
-          <Button color="primary">Salvar Evento</Button>
-
+          <Button color="primary">Salvar</Button>
         </div>
-
       </Form>
     </FormContainer>
   );

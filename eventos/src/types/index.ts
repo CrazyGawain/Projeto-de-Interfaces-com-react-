@@ -14,7 +14,7 @@ export interface EventFormData extends Omit<Event, "category"> {
   categoryId: string;
 }
 
-export type FormErros = {
+export type FormErrors = {
   [key in keyof Partial<EventFormData>]: string;
 };
 

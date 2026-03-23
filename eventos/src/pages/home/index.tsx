@@ -1,46 +1,57 @@
-import { Container } from "reactstrap";
-import { useEvents } from "../../hooks/useEvents";
-import { useMemo, useState } from "react";
-
+import { useState, useMemo } from "react";
+import EventList from "./components/event-list";
 import SearchBar from "./components/search-bar";
 import Title from "./components/title";
-import EventList from "./components/event-list";
+import { useEvents } from "../../hooks/useEvents";
+import styled from "styled-components";
 
 function Home() {
-
   const { events } = useEvents();
-
-  const [searchText, setSearchText] = useState("");
+  const [search, setSearch] = useState("");
 
   const filteredEvents = useMemo(() => {
-
-    const searchLower = searchText.toLowerCase();
-
-    return events.filter(
-      (event) =>
-        event.title.toLowerCase().includes(searchLower) ||
-        event.description.toLowerCase().includes(searchLower)
+    return events.filter((event) =>
+      event.title.toLowerCase().includes(search.toLowerCase()) ||
+      event.description.toLowerCase().includes(search.toLowerCase())
     );
-
-  }, [events, searchText]);
+  }, [events, search]);
 
   return (
-    <Container>
+    <div>
+      <Hero>
 
-      <SearchBar
-        value={searchText}
-        onChange={setSearchText}
-      />
+        <h1>🎬 Catálogo de Filmes</h1>
 
-      <Title searchValue={searchText} />
+        <p>
+          Registre os filmes que você já assistiu e monte sua própria
+          biblioteca pessoal. Acompanhe seu histórico e organize tudo em um só lugar.
+        </p>
 
-      <EventList
-        events={filteredEvents}
-        searchTerm={searchText}
-      />
+      </Hero>
 
-    </Container>
+      <SearchBar value={search} onChange={setSearch} />
+
+      <Title searchValue={search} />
+
+      <EventList events={filteredEvents} searchTerm={search} />
+    </div>
   );
 }
 
 export default Home;
+
+const Hero = styled.div`
+  background: ${({ theme }) => theme.cardBg};
+  padding: 2rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  border: 1px solid ${({ theme }) => theme.border};
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: ${({ theme }) => theme.text};
+  }
+`;

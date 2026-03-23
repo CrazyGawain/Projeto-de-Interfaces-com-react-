@@ -1,28 +1,16 @@
-import Header from "./header";
-import Footer from "./footer";
-import { Outlet } from "react-router-dom";
+import Header from "./Header";
 import { PageContent } from "./styles";
+import { Outlet } from "react-router-dom";
 
 function Layout() {
-
   return (
-
     <>
-
       <Header />
-
-      <PageContent className="container">
-
+      <PageContent>
         <Outlet />
-
       </PageContent>
-
-      <Footer />
-
     </>
-
   );
-
 }
 
 export default Layout;

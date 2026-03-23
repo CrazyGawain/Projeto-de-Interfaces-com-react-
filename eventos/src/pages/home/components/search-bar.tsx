@@ -1,4 +1,5 @@
 import { ContainerSearch, InputSearch } from "../styles";
+import type { ChangeEvent } from "react";
 
 interface SearchBarProps {
   value: string;
@@ -8,14 +9,14 @@ interface SearchBarProps {
 function SearchBar({ onChange, value }: SearchBarProps) {
   return (
     <ContainerSearch>
-
       <InputSearch
         type="text"
-        placeholder="🔍 Buscar eventos por titulo ou descrição..."
+        placeholder="🔍 Buscar filmes..."
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          onChange(e.target.value)
+        }
       />
-
     </ContainerSearch>
   );
 }

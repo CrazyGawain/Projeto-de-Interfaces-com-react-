@@ -25,7 +25,7 @@ function EventInfo({ event, onBack, onSubscribe }: EventInfoProps) {
       />
 
       <div className="mt-4">
-        <h5>Data: {formatDate(event.date)}</h5>
+        <h5>Lançamento: {formatDate(event.date)}</h5>
 
         <p className="mt-3 lead" style={{ whiteSpace: "pre-wrap" }}>
           {event.description}
@@ -35,7 +35,7 @@ function EventInfo({ event, onBack, onSubscribe }: EventInfoProps) {
       <div className="d-flex gap-3 mt-5">
 
         <Button color="success" size="lg" onClick={onSubscribe}>
-          Inscreva-se
+          Assistir
         </Button>
 
         <Button outline color="secondary" size="lg" onClick={onBack}>

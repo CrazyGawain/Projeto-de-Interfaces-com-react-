@@ -1,10 +1,10 @@
-import { Container } from "reactstrap";
+import { useState } from "react";
 import EventForm from "./components/EventForm";
-import type { EventFormData, FormErros } from "../../types";
-import { useCallback, useState } from "react";
-import { validateEventForm } from "../../utils/validateEventForm";
-import { useNavigate } from "react-router-dom";
+import { useCategories } from "../../hooks/useCategories";
 import { useEvents } from "../../hooks/useEvents";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { validateEventForm } from "../../utils/validateEventForm";
+import type { EventFormData } from "../../types";
 
 const INITIAL_FORM: EventFormData = {
   title: "",
@@ -15,65 +15,88 @@ const INITIAL_FORM: EventFormData = {
 };
 
 function CreateEvent() {
+  const [formData, setFormData] = useState<EventFormData>(INITIAL_FORM);
+  const [errors, setErrors] = useState<any>({});
+
+  const { categories, isLoading } = useCategories();
+  const { events, addEvent } = useEvents();
 
   const navigate = useNavigate();
-  const { categories, isLoadingCategories, saveEvent } = useEvents();
+  const [searchParams] = useSearchParams();
 
-  const [formData, setFormData] = useState<EventFormData>(INITIAL_FORM);
-  const [errors, setErrors] = useState<FormErros>({});
+  const editId = searchParams.get("id");
 
-  const handleChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-
-      const { name, value } = e.target;
-
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-
-      const key = name as keyof FormErros;
-
-      if (errors[key]) {
-        setErrors((prev) => ({ ...prev, [name]: "" }));
+  // 👉 preencher dados se for edição
+  useState(() => {
+    if (editId) {
+      const event = events.find((e) => e.id === editId);
+      if (event) {
+        setFormData({
+          title: event.title,
+          description: event.description,
+          date: event.date,
+          imageUrl: event.imageUrl,
+          categoryId: event.category.id,
+        });
       }
+    }
+  });
 
-    },
-    [errors]
-  );
+  const handleChange = (e: any) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
 
-  const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+  const handleSubmit = (e: any) => {
+    e.preventDefault();
 
-      e.preventDefault();
+    const { errors, isValid } = validateEventForm(formData);
+    setErrors(errors);
 
-      const validation = validateEventForm(formData);
+    if (!isValid) return;
 
-      if (validation.isValid) {
-        saveEvent(formData);
-        navigate("/");
-      } else {
-        setErrors(validation.errors);
-      }
+    const category = categories.find(
+      (c) => c.id === formData.categoryId
+    );
 
-    },
-    [formData, navigate, saveEvent]
-  );
+    if (!category) return;
+
+    if (editId) {
+      // 👉 EDITAR
+      const updated = events.map((e) =>
+        e.id === editId
+          ? {
+              ...e,
+              ...formData,
+              category,
+            }
+          : e
+      );
+
+      localStorage.setItem("events", JSON.stringify(updated));
+    } else {
+      // 👉 CRIAR
+      addEvent({
+        id: crypto.randomUUID(),
+        ...formData,
+        category,
+      });
+    }
+
+    navigate("/");
+  };
 
   return (
-    <Container>
-
-      <EventForm
-        formData={formData}
-        categories={categories}
-        errors={errors}
-        onChange={handleChange}
-        onSubmit={handleSubmit}
-        isLoadingCategories={isLoadingCategories}
-        resetForm={() => setFormData(INITIAL_FORM)}
-      />
-
-    </Container>
+    <EventForm
+      formData={formData}
+      categories={categories}
+      errors={errors}
+      onChange={handleChange}
+      onSubmit={handleSubmit}
+      isLoadingCategories={isLoading}
+    />
   );
 }
 

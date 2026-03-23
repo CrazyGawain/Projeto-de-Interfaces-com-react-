@@ -1,57 +1,33 @@
-import { useCallback, useEffect, useState } from "react";
-import type { EventFormData, EventWithId } from "../types";
-import { useCategories } from "./useCategories";
+import { useEffect, useState } from "react";
+import type { EventWithId } from "../types";
 
-const STORAGE_KEY = "@app/events";
+const STORAGE_KEY = "events";
 
 export function useEvents() {
-
   const [events, setEvents] = useState<EventWithId[]>([]);
-  const { categories, isLoading } = useCategories();
 
   useEffect(() => {
-
-    const stored = localStorage.getItem(STORAGE_KEY);
-
-    if (stored) {
-      try {
-        setEvents(JSON.parse(stored));
-      } catch (e) {
-        console.error("Error parsing events", e);
-      }
-    }
-
+    const data = localStorage.getItem(STORAGE_KEY);
+    if (data) setEvents(JSON.parse(data));
   }, []);
 
-  const saveEvent = useCallback((form: EventFormData) => {
+  const save = (newEvents: EventWithId[]) => {
+    setEvents(newEvents);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(newEvents));
+  };
 
-    const { categoryId, ...rest } = form;
+  const addEvent = (event: EventWithId) => {
+    save([...events, event]);
+  };
 
-    const categoryData = categories.find(c => c.id === categoryId);
-
-    const newEvent: EventWithId = {
-      id: String(new Date().getTime()),
-      category: categoryData!,
-      ...rest
-    };
-
-    const updatedEvents = [...events, newEvent];
-
-    setEvents(updatedEvents);
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedEvents));
-
-  }, [events, categories]);
-
-  const getEventById = useCallback((id: string) => {
-    return events.find((e) => e.id === id);
-  }, [events]);
+  const deleteEvent = (id: string) => {
+    const filtered = events.filter((e) => e.id !== id);
+    save(filtered);
+  };
 
   return {
     events,
-    categories,
-    isLoadingCategories: isLoading,
-    getEventById,
-    saveEvent
+    addEvent,
+    deleteEvent,
   };
 }

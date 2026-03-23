@@ -6,8 +6,8 @@ function Title({ searchValue }: TitleProps) {
   return (
     <h2>
       {searchValue.length > 0
-        ? `Busca realizada: ${searchValue}`
-        : "Todos os eventos"}
+        ? `Resultado da busca: ${searchValue}`
+        : "Catálogo de Filmes"}
     </h2>
   );
 }

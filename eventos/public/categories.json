@@ -1,12 +1,10 @@
 [
-  { "id": "1", "name": "Música ao Vivo" },
-  { "id": "2", "name": "Tecnologia e Inovação" },
-  { "id": "3", "name": "Fotografia e Imagem" },
-  { "id": "4", "name": "Gastronomia e Culinária" },
-  { "id": "5", "name": "Empreendedorismo" },
-  { "id": "6", "name": "Esporte e Atividades Físicas" },
-  { "id": "7", "name": "Desenvolvimento Pessoal" },
-  { "id": "8", "name": "Arte e Cultura" },
-  { "id": "9", "name": "Startups e Negócios Digitais" },
-  { "id": "10", "name": "Eventos Acadêmicos" }
+  { "id": "1", "name": "Ação" },
+  { "id": "2", "name": "Comédia" },
+  { "id": "3", "name": "Drama" },
+  { "id": "4", "name": "Terror" },
+  { "id": "5", "name": "Ficção Científica" },
+  { "id": "6", "name": "Romance" },
+  { "id": "7", "name": "Animação" },
+  { "id": "8", "name": "Suspense" }
 ]

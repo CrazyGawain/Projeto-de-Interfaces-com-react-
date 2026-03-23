@@ -1,42 +1,31 @@
 import { Button, Container } from "reactstrap";
-import { TopNavigation, BrandLogo } from "./styles";
+import { StyledNavbar, StyledBrand } from "./styles";
 import { Link } from "react-router-dom";
 import logo from "../../assets/logo.png";
 
 function Header() {
-
   return (
-
-    <TopNavigation>
-
+    <StyledNavbar>
       <Container className="d-flex justify-content-between">
 
-        <BrandLogo tag={Link} to="/">
+        <StyledBrand tag={Link} to="/">
+          <img src={logo} alt="logo" style={{ height: 40 }} />
+          🎬 Movie Manager
+        </StyledBrand>
 
-          <img
-            src={logo}
-            alt="logo"
-            style={{ height: 40 }}
-          />
+        <div className="d-flex gap-2">
+          <Button tag={Link} to="/library" color="secondary">
+            Biblioteca
+          </Button>
 
-          Event Manager
-
-        </BrandLogo>
-
-        <Button
-          tag={Link}
-          to="/create-event"
-          color="primary"
-        >
-          Novo Evento
-        </Button>
+          <Button tag={Link} to="/create-event" color="primary">
+            Novo Filme
+          </Button>
+        </div>
 
       </Container>
-
-    </TopNavigation>
-
+    </StyledNavbar>
   );
-
 }
 
 export default Header;

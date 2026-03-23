@@ -4,6 +4,7 @@ import type { EventWithId } from "../../../types";
 import { useNavigate } from "react-router-dom";
 import { useCallback } from "react";
 import { formatDate } from "../../../utils/format-date";
+import { useEvents } from "../../../hooks/useEvents";
 
 function EventList({
   events,
@@ -14,6 +15,7 @@ function EventList({
 }) {
 
   const navigate = useNavigate();
+  const { deleteEvent } = useEvents();
 
   const handleGoDetails = useCallback(
     (id: string) => {
@@ -22,12 +24,22 @@ function EventList({
     [navigate]
   );
 
+  const handleEdit = (id: string) => {
+    navigate(`/create-event?id=${id}`);
+  };
+
+  const handleDelete = (id: string) => {
+    if (confirm("Deseja excluir este filme?")) {
+      deleteEvent(id);
+    }
+  };
+
   if (events.length === 0) {
     return (
       <p className="text-muted">
         {searchTerm
           ? `Nenhum resultado encontrado para "${searchTerm}"`
-          : "Nenhum evento registrado ainda."}
+          : "Nenhum filme cadastrado ainda."}
       </p>
     );
   }
@@ -39,20 +51,36 @@ function EventList({
 
           <EventCard
             title={event.title}
-            category={`${formatDate(event.date)} • ${event.category.name}`}
             description={event.description}
-            image={event.imageUrl || undefined}
+            category={`${formatDate(event.date)} • ${event.category.name}`}
+            image={event.imageUrl}
 
             mainButton={{
-              label: "Ver detalhes",
+              label: "Ver",
               action: () => handleGoDetails(event.id),
             }}
 
             secondaryButton={{
-              label: "Inscreva-se",
-              action: () => {},
+              label: "Editar",
+              action: () => handleEdit(event.id),
             }}
+
           />
+
+          <button
+            style={{
+              marginTop: "5px",
+              width: "100%",
+              background: "red",
+              color: "white",
+              border: "none",
+              padding: "5px",
+              borderRadius: "5px"
+            }}
+            onClick={() => handleDelete(event.id)}
+          >
+            Excluir
+          </button>
 
         </Col>
       ))}
